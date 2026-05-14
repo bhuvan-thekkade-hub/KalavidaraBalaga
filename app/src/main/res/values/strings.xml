@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalavidara-Balaga</string>
+    <string name="app_name_kannada">ಕಲಾವಿದರ ಬಳಗ</string>
+    <string name="splash_tagline">Connecting Karnataka\'s Cultural Heritage</string>
+    <string name="tagline">Connecting Karnataka\'s Cultural Heritage</string>
+
+    <!-- Landing Screen -->
+    <string name="welcome_title">Welcome to Kalavidara-Balaga</string>
+    <string name="welcome_subtitle">ಕರ್ನಾಟಕದ ಜಾನಪದ ಕಲಾವಿದರಿಗೆ ಉದ್ಯೋಗ ಸೇತುವೆ</string>
+    <string name="role_artist">I am an Artist</string>
+    <string name="role_artist_subtitle">Showcase your talent, get bookings</string>
+    <string name="role_manager">I am an Event Manager</string>
+    <string name="role_manager_subtitle">Find authentic folk performers</string>
+    <string name="btn_signup_artist">Sign Up as Artist</string>
+    <string name="btn_login_artist">Login as Artist</string>
+    <string name="btn_signup_manager">Sign Up as Manager</string>
+    <string name="btn_login_manager">Login as Manager</string>
+    <string name="learn_more">Learn More</string>
+
+    <!-- Added missing landing strings -->
+    <string name="i_am_artist">I am an Artist</string>
+    <string name="artist_desc">Showcase your talent, get bookings</string>
+    <string name="i_am_manager">I am an Event Manager</string>
+    <string name="manager_desc">Find authentic folk performers</string>
+    <string name="sign_up">Sign Up</string>
+
+    <!-- Phone Auth -->
+    <string name="phone_auth">Phone Authentication</string>
+    <string name="enter_phone_number">Enter Your Phone Number</string>
+    <string name="enter_phone">Enter Your Phone Number</string>
+    <string name="signing_up_as_artist">Signing up as Artist</string>
+    <string name="signing_up_as_manager">Signing up as Manager</string>
+    <string name="phone_hint">10-digit mobile number</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="otp_info">We\'ll send a 6-digit OTP to verify your number</string>
+    <string name="enter_verification_code">Enter Verification Code</string>
+    <string name="otp_sent_to">Sent to +91 %1$s-%2$s</string>
+    <string name="otp_sent_to_placeholder">Sent to +91 XXXXX-XX0000</string>
+    <string name="verify_continue">Verify &amp; Continue</string>
+    <string name="verify_otp">Verify &amp; Continue</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="resend_otp_in">Resend OTP in %1$d</string>
+    <string name="terms_agree">I agree to Terms &amp; Privacy Policy</string>
+    <string name="error_invalid_phone">Please enter valid 10-digit mobile number</string>
+    <string name="error_incomplete_otp">Please enter complete OTP</string>
+    <string name="error_invalid_otp">Invalid OTP. Please try again</string>
+
+    <!-- Profile Setup -->
+    <string name="artist_profile_setup">Artist Profile Setup</string>
+    <string name="manager_profile_setup">Manager Profile Setup</string>
+    <string name="progress_1_of_3">Step 1 of 3</string>
+    <string name="progress_2_of_3">Step 2 of 3</string>
+    <string name="progress_3_of_3">Step 3 of 3</string>
+    <string name="group_name">Group/Artist Name *</string>
+    <string name="lead_contact">Lead Contact Person *</string>
+    <string name="district">District *</string>
+    <string name="taluk">Taluk</string>
+    <string name="art_forms">Select Art Forms *</string>
+    <string name="group_size">Group Size *</string>
+    <string name="equipment">Equipment/Instruments *</string>
+    <string name="experience">Years of Experience *</string>
+    <string name="duration">Performance Duration</string>
+    <string name="performance_duration">Performance Duration</string>
+    <string name="approximate_rate">Approximate Rate (₹)</string>
+    <string name="approx_rate">Approximate Rate (₹)</string>
+    <string name="description">Description</string>
+    <string name="video_link">YouTube/Video Link (Optional)</string>
+    <string name="complete_profile">Complete Profile</string>
+    <string name="full_name">Full Name *</string>
+    <string name="company_optional">Company/Organization (Optional)</string>
+    <string name="company">Company/Organization</string>
+    <string name="city">City *</string>
+    <string name="email">Email *</string>
+    <string name="about_optional">About (Optional)</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_next">Next</string>
+    <string name="next">Next</string>
+    <string name="btn_complete">Complete</string>
+
+    <!-- Manager Home -->
+    <string name="discover_artists">Discover Artists</string>
+    <string name="search_hint">Search by artist name, art form...</string>
+    <string name="all">All</string>
+    <string name="select_district">Select District</string>
+    <string name="select_art_form">Select Art Form</string>
+    <string name="select_rating">Select Rating</string>
+    <string name="apply">Apply</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear_filters">Clear Filters</string>
+    <string name="filter_count_placeholder">X artists found matching your filters</string>
+    <string name="artists_found">%1$d artists found</string>
+
+    <!-- Artist Dashboard -->
+    <string name="my_dashboard">My Dashboard</string>
+    <string name="active_bookings">Active Bookings</string>
+    <string name="previous_bookings">Previous Bookings</string>
+    <string name="cancellations">Cancellations</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="share_profile">Share Profile</string>
+    <string name="toggle_availability">Toggle Availability</string>
+    <string name="available">Available</string>
+    <string name="busy">Busy</string>
+    <string name="no_active_bookings">No Active Bookings</string>
+    <string name="no_active_bookings_message">Event managers can reach you via your profile</string>
+    <string name="total_bookings">Total Bookings</string>
+    <string name="profile_completion">Profile Completion</string>
+
+    <!-- Artist Detail -->
+    <string name="about_group">About the Group</string>
+    <string name="performances">Performances</string>
+    <string name="performance_details">Performance Details</string>
+    <string name="reviews">Reviews from Event Managers</string>
+    <string name="call_now">📞 Call Now</string>
+    <string name="message">💬 Message</string>
+    <string name="verified">Verified</string>
+    <string name="location_placeholder">Mysore, Karnataka</string>
+    <string name="artist_name_placeholder">Mysore Dollu Kunitha</string>
+    <string name="description_placeholder">Professional folk troupe with 15+ years of experience...</string>
+    <string name="equipment_placeholder">10 Dollu drums, 5 Tala, Traditional costumes</string>
+    <string name="cover_photo">Cover Photo</string>
+    <string name="view_profile">View Profile</string>
+    <string name="share">Share</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="search">Search</string>
+    <string name="profile">Profile</string>
+    <string name="notifications">Notifications</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+
+    <!-- My Bookings -->
+    <string name="my_bookings">My Bookings</string>
+    <string name="active">Active</string>
+    <string name="previous">Previous</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="no_bookings">No Bookings</string>
+    <string name="about_us">About Us</string>
+    <string name="settings">Settings</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="logout">Logout</string>
+    <string name="confirm_logout">Are you sure you want to logout?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="rating">Rating</string>
+    <string name="welcome_message">Welcome to Kalavidara Balaga</string>
+
+    <!-- General -->
+    <string name="app_logo">App Logo</string>
+    <string name="artist_icon">Artist Icon</string>
+    <string name="manager_icon">Manager Icon</string>
+    <string name="finish">Finish</string>
+</resources>
