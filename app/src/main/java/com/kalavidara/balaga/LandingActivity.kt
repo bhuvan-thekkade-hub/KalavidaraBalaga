@@ -16,21 +16,33 @@ class LandingActivity : AppCompatActivity() {
 
         supportActionBar?.hide()
 
+        // Artist Buttons
         binding.btnArtistSignUp.setOnClickListener {
-            navigateToAuthChoice("ARTIST")
+            navigateToAuth("ARTIST", isLogin = false)
+        }
+        binding.btnArtistLogin.setOnClickListener {
+            navigateToAuth("ARTIST", isLogin = true)
         }
 
+        // Manager Buttons
         binding.btnManagerSignUp.setOnClickListener {
-            navigateToAuthChoice("EVENT_MANAGER")
+            navigateToAuth("EVENT_MANAGER", isLogin = false)
+        }
+        binding.btnManagerLogin.setOnClickListener {
+            navigateToAuth("EVENT_MANAGER", isLogin = true)
         }
 
         binding.tvLearnMore.setOnClickListener {
-            // Open website or info dialog
+            // Optional: Open project website
         }
     }
 
-    private fun navigateToAuthChoice(role: String) {
-        val intent = Intent(this, AuthChoiceActivity::class.java)
+    private fun navigateToAuth(role: String, isLogin: Boolean) {
+        val intent = if (isLogin) {
+            Intent(this, LoginActivity::class.java)
+        } else {
+            Intent(this, SignUpActivity::class.java)
+        }
         intent.putExtra("USER_ROLE", role)
         startActivity(intent)
     }

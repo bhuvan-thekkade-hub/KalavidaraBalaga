@@ -7,19 +7,27 @@
     <style>
       body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F5F5F5; color: #212121; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
       .card { background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 450px; text-align: center; border-top: 8px solid #FF6B35; }
+      .logo { width: 120px; height: 120px; margin-bottom: 20px; }
       h1 { color: #FF6B35; margin-bottom: 8px; font-size: 2.5em; }
       h2 { color: #004E89; margin-top: 0; font-weight: 400; }
       p { color: #757575; line-height: 1.6; font-size: 1.1em; }
-      .btn { display: inline-block; background: #FF6B35; color: white; padding: 14px 30px; border-radius: 50px; text-decoration: none; margin-top: 25px; font-weight: bold; transition: transform 0.2s; }
+      .btn { display: inline-block; background: #FF6B35; color: white; padding: 14px 30px; border-radius: 50px; text-decoration: none; margin-top: 25px; font-weight: bold; transition: transform 0.2s; width: 80%; }
       .btn:hover { transform: scale(1.05); background: #E85A2A; }
+      .btn-secondary { background: #004E89; margin-top: 10px; }
+      .btn-secondary:hover { background: #003760; }
     </style>
   </head>
   <body>
     <div class="card">
+      <img src="logo.svg" alt="Kalavidara Balaga Logo" class="logo">
       <h1>ಕಲಾವಿದರ ಬಳಗ</h1>
       <h2>Kalavidara Balaga</h2>
       <p>Connecting Karnataka's Cultural Heritage. Showcase your talent or find authentic folk performers.</p>
-      <a href="https://github.com/bhuvan-thekkade-hub/KalavidaraBalaga" class="btn">View on GitHub</a>
+
+      <!-- This link points to your GitHub Release automatically -->
+      <a href="https://github.com/bhuvan-thekkade-hub/KalavidaraBalaga/releases/latest/download/app-debug.apk" class="btn">Download APK</a>
+
+      <a href="https://github.com/bhuvan-thekkade-hub/KalavidaraBalaga" class="btn btn-secondary">View on GitHub</a>
     </div>
   </body>
 </html>

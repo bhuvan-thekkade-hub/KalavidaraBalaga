@@ -16,7 +16,6 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var auth: FirebaseAuth
     private val db = FirebaseFirestore.getInstance()
-    private var userRole: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +23,6 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         auth = FirebaseAuth.getInstance()
-        userRole = intent.getStringExtra("USER_ROLE")
 
         binding.ivBack.setOnClickListener { finish() }
 
@@ -43,24 +41,13 @@ class LoginActivity : AppCompatActivity() {
         binding.tvForgotPassword.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
             if (email.isEmpty()) {
-                Toast.makeText(this, "Please enter your email to reset password", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter your email first", Toast.LENGTH_SHORT).show()
             } else {
-                resetPassword(email)
-            }
-        }
-    }
-
-    private fun resetPassword(email: String) {
-        binding.progressBar.visibility = View.VISIBLE
-        auth.sendPasswordResetEmail(email)
-            .addOnCompleteListener { task ->
-                binding.progressBar.visibility = View.GONE
-                if (task.isSuccessful) {
-                    Toast.makeText(this, "Password reset email sent to $email", Toast.LENGTH_LONG).show()
-                } else {
-                    Toast.makeText(this, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                auth.sendPasswordResetEmail(email).addOnSuccessListener {
+                    Toast.makeText(this, "Reset link sent to your email", Toast.LENGTH_LONG).show()
                 }
             }
+        }
     }
 
     private fun login(email: String, password: String) {
@@ -70,31 +57,28 @@ class LoginActivity : AppCompatActivity() {
         auth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    checkUserProfile()
+                    fetchUserRoleAndRedirect()
                 } else {
                     binding.progressBar.visibility = View.GONE
                     binding.btnLogin.isEnabled = true
-                    
-                    val errorMessage = when (task.exception) {
-                        is FirebaseAuthInvalidCredentialsException -> "Incorrect password. Please try again."
-                        is FirebaseAuthInvalidUserException -> "No account found with this email."
-                        else -> task.exception?.message ?: "Login Failed"
+                    val error = when (task.exception) {
+                        is FirebaseAuthInvalidCredentialsException -> "Incorrect password."
+                        is FirebaseAuthInvalidUserException -> "Account not found."
+                        else -> task.exception?.message ?: "Login failed"
                     }
-                    
-                    Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, error, Toast.LENGTH_LONG).show()
                 }
             }
     }
 
-    private fun checkUserProfile() {
-        val userId = auth.currentUser?.uid ?: return
-        val collection = if (userRole == "ARTIST") "artists" else "managers"
-        
-        db.collection(collection).document(userId).get()
-            .addOnSuccessListener { document ->
+    private fun fetchUserRoleAndRedirect() {
+        val uid = auth.currentUser?.uid ?: return
+        db.collection("users").document(uid).get()
+            .addOnSuccessListener { doc ->
                 binding.progressBar.visibility = View.GONE
-                if (document.exists()) {
-                    val intent = if (userRole == "ARTIST") {
+                if (doc.exists()) {
+                    val role = doc.getString("role") ?: "ARTIST"
+                    val intent = if (role == "ARTIST") {
                         Intent(this, ArtistDashboardActivity::class.java)
                     } else {
                         Intent(this, EventManagerHomeActivity::class.java)
@@ -103,19 +87,15 @@ class LoginActivity : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 } else {
-                    val intent = if (userRole == "ARTIST") {
-                        Intent(this, ArtistProfileSetupActivity::class.java)
-                    } else {
-                        Intent(this, EventManagerSetupActivity::class.java)
-                    }
-                    startActivity(intent)
+                    // Fallback to landing if role is missing
+                    startActivity(Intent(this, LandingActivity::class.java))
                     finish()
                 }
             }
-            .addOnFailureListener { e ->
+            .addOnFailureListener {
                 binding.progressBar.visibility = View.GONE
                 binding.btnLogin.isEnabled = true
-                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Error finding your profile", Toast.LENGTH_SHORT).show()
             }
     }
 }

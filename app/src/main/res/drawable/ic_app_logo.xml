@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle or shape if needed, but we'll use launcher background for that -->
+
+    <!-- Symbolic Karnataka Map Shape (Simplified) -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M35,25 L55,22 L75,25 L80,40 L78,60 L70,85 L50,90 L30,85 L25,60 L28,40 Z" />
+
+    <!-- Artistic Element (Simplified Yakshagana/Folk inspired eye/sun) -->
+    <path
+        android:fillColor="#004E89"
+        android:pathData="M54,45 A10,10 0 1,1 54,65 A10,10 0 1,1 54,45 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,50 A5,5 0 1,1 54,60 A5,5 0 1,1 54,50 Z" />
+
+    <!-- Decorative Rays or lines to represent art/energy -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M54,40 L54,30 M54,70 L54,80 M40,55 L30,55 M68,55 L78,55" />
+
+</vector>
